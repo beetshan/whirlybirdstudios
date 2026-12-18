@@ -3,41 +3,74 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Whirly Bird Studios | Creators agency for creative campaigns</title>
-  <meta name="description" content="Whirly Bird Studios is a creators agency that specialises in creative campaigns. Our new site is on its way.">
+  <title>Whirly Bird Studios</title>
+  <meta name="description" content="Whirly Bird Studios is a creators agency that specialises in creative campaigns.">
   <meta property="og:title" content="Whirly Bird Studios">
-  <meta property="og:description" content="A creators agency that specialises in creative campaigns. New site coming soon.">
-  <meta property="og:url" content="https://whirlybirdstudios.com/">
+  <meta property="og:description" content="A creators agency that specialises in creative campaigns.">
+  <meta property="og:url" content="https://www.whirlybirdstudios.com/">
   <meta property="og:type" content="website">
-  <link rel="canonical" href="https://whirlybirdstudios.com/">
+  <link rel="canonical" href="https://www.whirlybirdstudios.com/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="wrap">
-    <div class="mark" aria-hidden="true">
-      <svg viewBox="0 0 120 120" width="72" height="72" class="rotor">
-        <g fill="currentColor">
-          <ellipse cx="60" cy="26" rx="9" ry="26"/>
-          <ellipse cx="60" cy="94" rx="9" ry="26"/>
-          <ellipse cx="26" cy="60" rx="26" ry="9"/>
-          <ellipse cx="94" cy="60" rx="26" ry="9"/>
+  <header class="bar">
+    <a class="wordmark" href="/">Whirly Bird<span>&reg;</span></a>
+    <a class="pill" href="mailto:hello@whirlybirdstudios.com">Let&rsquo;s talk</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <!-- GUESS: headline copy, replace if you have your own line. -->
+      <h1>Made to be<br>watched.</h1>
+      <a class="link" href="mailto:hello@whirlybirdstudios.com">Start a campaign <span aria-hidden="true">&rarr;</span></a>
+    </section>
+
+    <figure class="visual" aria-hidden="true">
+      <svg viewBox="-200 -200 400 400" width="560" height="560">
+        <defs>
+          <linearGradient id="blade" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#121212"/>
+            <stop offset="0.75" stop-color="#1c1c1c"/>
+            <stop offset="1" stop-color="#2a2a2a"/>
+          </linearGradient>
+          <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#c2541b" stop-opacity="0"/>
+            <stop offset="0.85" stop-color="#e0732f" stop-opacity="0.9"/>
+            <stop offset="1" stop-color="#ffb070"/>
+          </linearGradient>
+        </defs>
+        <g class="rotor">
+          <g transform="rotate(8)"><path d="M16 -17 L186 -6 L194 2 L16 15 Z" fill="url(#blade)"/><path d="M70 12 L194 2" stroke="url(#edge)" stroke-width="1.2"/></g>
+          <g transform="rotate(128)"><path d="M16 -17 L186 -6 L194 2 L16 15 Z" fill="url(#blade)"/><path d="M70 12 L194 2" stroke="url(#edge)" stroke-width="1.2"/></g>
+          <g transform="rotate(248)"><path d="M16 -17 L186 -6 L194 2 L16 15 Z" fill="url(#blade)"/><path d="M70 12 L194 2" stroke="url(#edge)" stroke-width="1.2"/></g>
+          <circle r="24" fill="#161616" stroke="#2c2c2c"/>
+          <circle r="4" fill="#e0732f"/>
         </g>
-        <circle cx="60" cy="60" r="11" class="hub"/>
       </svg>
-    </div>
+    </figure>
 
-    <p class="eyebrow">Coming soon</p>
-    <h1>Whirly Bird Studios</h1>
-    <p class="lede">A creators agency that specialises in creative campaigns.</p>
-    <!-- GUESS: supporting line below is placeholder copy, replace with your own. -->
-    <p class="body">We pair brands with creators to make campaigns people actually want to watch. Our full site is taking flight shortly.</p>
+    <section class="about">
+      <p class="label">About</p>
+      <!-- GUESS: second half of this statement is placeholder copy. -->
+      <p class="statement">Whirly Bird is a creators agency for creative campaigns. <span>We pair brands with the people their audiences already follow, and make work worth watching.</span></p>
+    </section>
 
-    <!-- GUESS: contact address is a placeholder until a real inbox is set up. -->
-    <p class="contact">Say hello: <a href="mailto:hello@whirlybirdstudios.com">hello@whirlybirdstudios.com</a></p>
+    <section class="meta">
+      <p class="small">Creators<br>Campaigns<br>Content</p>
+      <p class="small">New site<br>coming soon</p>
+      <!-- GUESS: placeholder contact address. -->
+      <a class="link" href="mailto:hello@whirlybirdstudios.com">hello@whirlybirdstudios.com</a>
+    </section>
   </main>
 
-  <footer class="foot">&copy; <span id="y">2026</span> Whirly Bird Studios</footer>
+  <footer class="foot">
+    <span>&copy; <span id="y">2026</span> Whirly Bird Studios</span>
+    <span>All rights reserved</span>
+  </footer>
   <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
 </body>
 </html>
