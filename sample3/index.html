@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Whirly Bird Studios (sample 3)</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050505;
+      --ink: #f2f0ec;
+      --dim: #6b6965;
+      --line: #1f1e1c;
+      --red: #ff2d1a;
+      --pad: clamp(1rem, 3vw, 2.25rem);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--ink); }
+    body {
+      font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.6875rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .dim { color: var(--dim); }
+    .red { color: var(--red); }
+
+    /* faint scanlines */
+    body::after {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 40;
+      background: repeating-linear-gradient(0deg, rgba(255,255,255,0.018) 0 1px, transparent 1px 3px);
+    }
+
+    /* top bar */
+    .bar {
+      position: fixed; inset: 0 0 auto 0; z-index: 30;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem var(--pad);
+      mix-blend-mode: difference;
+    }
+    .wordmark { font-weight: 800; font-stretch: 125%; letter-spacing: -0.01em; font-size: 0.95rem; text-transform: uppercase; }
+    .nav { display: flex; gap: 1.5rem; align-items: center; }
+    .nav a:hover { color: var(--red); }
+
+    /* hero */
+    .hero {
+      position: relative;
+      height: 100vh; height: 100svh;
+      min-height: 560px;
+      overflow: hidden;
+      cursor: crosshair;
+      touch-action: pan-y;
+    }
+    #seed { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hero h1 {
+      position: absolute; inset: 0; margin: 0; pointer-events: none;
+      font-weight: 900; font-stretch: 62%; text-transform: uppercase;
+      font-size: clamp(4.5rem, 17vw, 17rem);
+      line-height: 0.8; letter-spacing: -0.02em;
+      mix-blend-mode: difference;
+    }
+    .hero h1 .l1 { position: absolute; left: var(--pad); top: 12vh; }
+    .hero h1 .l2 { position: absolute; right: var(--pad); bottom: 11vh; color: var(--ink); }
+    .hero h1 .l2 i { font-style: normal; color: var(--red); mix-blend-mode: normal; }
+    .readout {
+      position: absolute; left: var(--pad); bottom: 1.25rem; z-index: 2;
+      display: grid; gap: 0.35rem;
+    }
+    .rpm { font-variant-numeric: tabular-nums; }
+    .hint { position: absolute; right: var(--pad); top: 50%; transform: translateY(-50%) rotate(90deg); transform-origin: right center; z-index: 2; }
+    .corner { position: absolute; z-index: 2; }
+    .corner.br { right: var(--pad); bottom: 1.25rem; }
+
+    /* ticker */
+    .ticker {
+      background: var(--red); color: var(--bg);
+      overflow: hidden; white-space: nowrap;
+      border-block: 1px solid var(--red);
+    }
+    .ticker-track {
+      display: inline-block; padding: 0.7rem 0;
+      font-weight: 800; font-stretch: 62%; text-transform: uppercase;
+      font-size: clamp(1.25rem, 2.6vw, 2rem); letter-spacing: 0.01em;
+      animation: run 9s linear infinite;
+    }
+    .ticker-track span { padding: 0 1.5rem; }
+    @keyframes run { to { transform: translateX(-50%); } }
+
+    /* about */
+    .about {
+      display: grid; grid-template-columns: 1fr 4fr; gap: 1rem;
+      padding: clamp(4rem, 12vw, 10rem) var(--pad);
+    }
+    .statement {
+      margin: 0;
+      font-weight: 500; font-stretch: 85%;
+      font-size: clamp(1.9rem, 4.6vw, 4.4rem);
+      line-height: 1; letter-spacing: -0.02em;
+    }
+    .statement .dim { color: var(--dim); }
+
+    /* NACC */
+    .nacc { padding: 0 var(--pad) clamp(4rem, 10vw, 8rem); }
+    .nacc-top { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 1rem; }
+    .nacc-mark {
+      position: relative; margin: clamp(2rem, 6vw, 4rem) 0 0;
+      font-weight: 900; font-stretch: 62%;
+      font-size: clamp(7rem, 38vw, 34rem);
+      line-height: 0.74; letter-spacing: -0.03em;
+    }
+    .nacc-mark::after {
+      content: ""; position: absolute; left: -2%; right: -2%; top: 46%;
+      height: clamp(6px, 1.4vw, 18px); background: var(--red);
+      transform: scaleX(0); transform-origin: left; transition: transform 0.5s cubic-bezier(.7,0,.2,1);
+    }
+    .nacc.on .nacc-mark::after { transform: scaleX(1); }
+    .nacc-name { margin: 1.5rem 0 0; font-weight: 400; font-stretch: 85%; font-size: clamp(1.4rem, 3.2vw, 2.75rem); letter-spacing: -0.02em; }
+    .nacc-name s { color: var(--dim); text-decoration-color: var(--red); text-decoration-thickness: 0.08em; }
+    .clues { list-style: none; margin: clamp(3rem, 7vw, 5rem) 0 0; padding: 0; }
+    .clues li {
+      display: grid; grid-template-columns: 1fr 4fr; gap: 1rem; align-items: baseline;
+      padding: 1.1rem 0; border-top: 1px solid var(--line);
+      font-weight: 600; font-stretch: 75%; text-transform: uppercase;
+      font-size: clamp(1.5rem, 3.6vw, 3.25rem); line-height: 1;
+      transition: color 0.15s, padding 0.2s;
+    }
+    .clues li:last-child { border-bottom: 1px solid var(--line); }
+    .clues li:hover { color: var(--red); padding-left: 0.75rem; }
+    .clues .mono { color: var(--dim); }
+    .nacc-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.25rem; margin-top: clamp(2.5rem, 6vw, 4rem); }
+    .ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .btn {
+      display: inline-flex; gap: 1.25rem; align-items: center; white-space: nowrap;
+      border: 1px solid var(--ink); padding: 0.85rem 1.1rem;
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
+    }
+    .btn:hover { background: var(--red); border-color: var(--red); color: var(--bg); }
+
+    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding: 1.5rem var(--pad) 2rem; border-top: 1px solid var(--line); }
+    .foot a:hover { color: var(--red); }
+
+    @media (max-width: 720px) {
+      .about { grid-template-columns: 1fr; }
+      .clues li { grid-template-columns: 2.75rem 1fr; }
+      .hint { display: none; }
+      .hero h1 .l1 { top: 10vh; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track { animation-duration: 40s; }
+    }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <a class="wordmark" href="/sample3/">Whirly Bird</a>
+    <nav class="nav">
+      <a class="mono" href="#nacc">NACC</a>
+      <a class="mono" href="mailto:hello@whirlybirdstudios.com">Let&rsquo;s talk &nearr;</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <canvas id="seed" aria-hidden="true"></canvas>
+      <h1><span class="l1">Ideas that</span><span class="l2">travel<i>.</i></span></h1>
+      <div class="readout mono">
+        <span class="dim">Whirly Bird Studios / 001</span>
+        <span class="rpm"><span class="red">&#9679;</span> <span id="rpm">0000</span> RPM</span>
+      </div>
+      <p class="hint mono dim" id="hint">Hover the seed to slow it down</p>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>NACC</span><span>&#9632;</span><span>Not another creator competition</span><span>&#9632;</span><span>Season 01</span><span>&#9632;</span><span>Invitation only</span><span>&#9632;</span>
+        <span>NACC</span><span>&#9632;</span><span>Not another creator competition</span><span>&#9632;</span><span>Season 01</span><span>&#9632;</span><span>Invitation only</span><span>&#9632;</span>
+      </div>
+    </div>
+
+    <section class="about">
+      <p class="mono dim">[ About ]</p>
+      <p class="statement"><span data-scramble>Whirly Bird is a creators agency for creative campaigns.</span> <span class="dim" data-scramble>Like the seed we&rsquo;re named after, good work spins, catches the wind and lands far from where it started.</span></p>
+    </section>
+
+    <section class="nacc" id="nacc" aria-labelledby="nacc-title">
+      <div class="nacc-top mono">
+        <span>Season 01</span>
+        <span class="red">Invitation only</span>
+      </div>
+      <h2 id="nacc-title" class="nacc-mark">NACC</h2>
+      <p class="nacc-name">Not another <s>creator competition</s>.</p>
+
+      <ol class="clues">
+        <li><span class="mono">01</span><span data-scramble>Ten creators.</span></li>
+        <li><span class="mono">02</span><span data-scramble>Real briefs. Real brands.</span></li>
+        <li><span class="mono">03</span><span data-scramble>Made by filmmakers, not algorithms.</span></li>
+        <li><span class="mono">04</span><span data-scramble>One walks away with the big one.</span></li>
+      </ol>
+
+      <div class="nacc-foot">
+        <span class="mono dim">More soon. Watch this space.</span>
+        <div class="ctas">
+          <a class="btn mono" href="mailto:hello@whirlybirdstudios.com?subject=NACC%20%E2%80%94%20Creator">Creators, request an invite <span>&rarr;</span></a>
+          <a class="btn mono" href="mailto:hello@whirlybirdstudios.com?subject=NACC%20%E2%80%94%20Brand">Brands, get on the list <span>&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot mono dim">
+    <span>&copy; <span id="y">2026</span> Whirly Bird Studios</span>
+    <a href="mailto:hello@whirlybirdstudios.com">hello@whirlybirdstudios.com</a>
+    <span>Far &amp; wide</span>
+  </footer>
+
+  <script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+
+  // One big whirlybird, spinning hard. Hover (or hold, on a phone) to brake it.
+  (function () {
+    var hero = document.getElementById('hero');
+    var cv = document.getElementById('seed');
+    var ctx = cv.getContext('2d');
+    var rpmEl = document.getElementById('rpm');
+    var hint = document.getElementById('hint');
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var wing = new Path2D('M3,-4 C18,-11 42,-17 58,-13 C67,-10 67,1 59,5 C44,9 20,7 3,4 Z');
+    var veins = new Path2D('M8,-2 C24,-7 40,-11 56,-11 M8,0 C26,-3 44,-5 60,-5 M8,2 C28,2 44,1 58,1 M8,3 C24,5 40,5 52,4');
+
+    var W, H, dpr, cx, cy, R;
+    var FAST = calm ? 2.5 : 42;      // rad/s when left alone (about 400 rpm)
+    var SLOW = 0.35;                 // rad/s under the cursor
+    var omega = FAST, angle = 0, braking = false, held = false;
+    var px = -1e4, py = -1e4;
+
+    function size() {
+      dpr = Math.min(devicePixelRatio || 1, 1.5);
+      W = hero.clientWidth; H = hero.clientHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      cx = W * 0.5; cy = H * 0.52;
+      R = Math.min(W, H) * (W < 720 ? 0.44 : 0.46);   // wing length in px
+    }
+    size();
+    addEventListener('resize', size);
+
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      px = e.clientX - r.left; py = e.clientY - r.top;
+    });
+    hero.addEventListener('pointerleave', function () { px = py = -1e4; held = false; });
+    hero.addEventListener('pointerdown', function (e) {
+      var r = hero.getBoundingClientRect();
+      px = e.clientX - r.left; py = e.clientY - r.top; held = true;
+    });
+    addEventListener('pointerup', function () { held = false; });
+    addEventListener('pointercancel', function () { held = false; });
+
+    function drawSeed(a, alpha) {
+      var k = R / 62;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(a);
+      ctx.scale(k, k);
+      ctx.globalAlpha = alpha;
+      var g = ctx.createLinearGradient(0, -14, 0, 8);
+      g.addColorStop(0, '#3d3935');
+      g.addColorStop(0.55, '#1f1d1b');
+      g.addColorStop(1, '#0b0b0a');
+      ctx.fillStyle = g;
+      ctx.fill(wing);
+      ctx.lineWidth = 0.35;
+      ctx.strokeStyle = '#55504a';
+      ctx.stroke(veins);
+      ctx.lineWidth = 0.5;
+      ctx.strokeStyle = '#ff2d1a';
+      ctx.beginPath(); ctx.moveTo(30, -16.2); ctx.bezierCurveTo(45, -17.5, 60, -15, 64.6, -7); ctx.stroke();
+      ctx.strokeStyle = '#2e2b29';
+      ctx.stroke(wing);
+      var n = ctx.createRadialGradient(-2, -2, 1, 0, 0, 9);
+      n.addColorStop(0, '#3b3532');
+      n.addColorStop(1, '#0d0c0b');
+      ctx.fillStyle = n;
+      ctx.beginPath(); ctx.ellipse(0, 0, 8.5, 6.5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
+    var last = 0, shown = 0, tick = 0;
+    function frame(now) {
+      var dt = last ? Math.min((now - last) / 1000, 0.05) : 0.016;
+      last = now;
+
+      var d = Math.hypot(px - cx, py - cy);
+      braking = held || d < R * 1.05;
+      var target = braking ? SLOW : FAST;
+      // Brakes hard, spins back up with a bit of menace.
+      var rate = braking ? 3.2 : 0.9;
+      omega += (target - omega) * Math.min(1, dt * rate);
+      var prev = angle;
+      angle += omega * dt;
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+
+      // Faint swept disc when it's flying.
+      var speed = Math.min(1, omega / FAST);
+      if (speed > 0.15) {
+        ctx.save();
+        var rg = ctx.createRadialGradient(cx, cy, R * 0.1, cx, cy, R * 1.05);
+        rg.addColorStop(0, 'rgba(255,255,255,0)');
+        rg.addColorStop(0.75, 'rgba(255,255,255,' + (0.035 * speed) + ')');
+        rg.addColorStop(0.97, 'rgba(255,45,26,' + (0.12 * speed) + ')');
+        rg.addColorStop(1, 'rgba(255,45,26,0)');
+        ctx.fillStyle = rg;
+        ctx.beginPath(); ctx.arc(cx, cy, R * 1.05, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+
+      // Motion blur: ghost the seed across the angle it swept this frame.
+      var sweep = Math.min(omega * dt * 1.6, Math.PI * 2);
+      var n = Math.max(1, Math.min(36, Math.ceil(sweep / 0.035)));
+      for (var i = 0; i < n; i++) {
+        var a = angle - sweep * (i / n);
+        drawSeed(a, n === 1 ? 1 : Math.min(1, 2.2 / n) * (1 - i / n * 0.6));
+      }
+
+      // Readout.
+      var rpm = Math.round(omega * 60 / (Math.PI * 2));
+      if (++tick % 3 === 0 && rpm !== shown) { shown = rpm; rpmEl.textContent = String(rpm).padStart(4, '0'); }
+      if (hint) hint.style.opacity = braking ? '0' : '1';
+
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+
+  // Text that decodes itself when it scrolls into view.
+  (function () {
+    var els = document.querySelectorAll('[data-scramble]');
+    var glyphs = '!<>-_\\/[]{}=+*^?#ABCDEFGHJKLMNPQRSTUVWXYZ0123456789';
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calm || !('IntersectionObserver' in window)) { document.getElementById('nacc').classList.add('on'); return; }
+    els.forEach(function (el) {
+      el.dataset.final = el.textContent;
+      el.setAttribute('aria-label', el.textContent);
+      el.style.visibility = 'hidden';
+    });
+    function run(el) {
+      var final = el.dataset.final, len = final.length, start = performance.now();
+      var dur = 500 + len * 12;
+      el.style.visibility = 'visible';
+      (function step(now) {
+        var p = Math.min(1, (now - start) / dur), out = '';
+        for (var i = 0; i < len; i++) {
+          var c = final[i];
+          if (c === ' ' || i / len < p * 1.15 - 0.15) out += c;
+          else out += glyphs[(Math.random() * glyphs.length) | 0];
+        }
+        el.textContent = p < 1 ? out : final;
+        if (p < 1) requestAnimationFrame(step);
+      })(start);
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { run(e.target); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.4 });
+    els.forEach(function (el) { io.observe(el); });
+
+    var nacc = document.getElementById('nacc');
+    new IntersectionObserver(function (es, o) {
+      es.forEach(function (e) { if (e.isIntersecting) { nacc.classList.add('on'); o.disconnect(); } });
+    }, { threshold: 0.25 }).observe(nacc);
+  })();
+  </script>
+</body>
+</html>
