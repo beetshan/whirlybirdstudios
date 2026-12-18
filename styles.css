@@ -116,7 +116,75 @@ h1 em {
   color: var(--dim);
 }
 
+html { scroll-behavior: smooth; }
+
+.nav { display: flex; align-items: center; gap: 1.25rem; }
+.navlink { font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.navlink:hover { text-decoration: line-through; }
+
+/* NACC teaser */
+.nacc {
+  margin: clamp(5rem, 12vw, 10rem) 0 0;
+  padding: 1.5rem var(--pad) clamp(2.5rem, 5vw, 4rem);
+  background: var(--ink);
+  color: var(--bg);
+  --line: #3b3c34;
+}
+.nacc .label, .nacc .small { color: #8f8b7e; }
+.nacc-top { display: flex; justify-content: space-between; }
+.nacc-mark {
+  margin: clamp(2.5rem, 8vw, 6rem) 0 0;
+  font-weight: 400;
+  font-size: clamp(6rem, 30vw, 26rem);
+  line-height: 0.78;
+  letter-spacing: -0.07em;
+  margin-left: -0.04em;
+}
+.nacc-name {
+  margin: 1.5rem 0 0;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.6rem, 4vw, 3.25rem);
+  letter-spacing: -0.01em;
+}
+.nacc-name s { text-decoration-thickness: 0.06em; color: #8f8b7e; }
+.nacc-clues {
+  list-style: none;
+  margin: clamp(3rem, 8vw, 6rem) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.nacc-clues li {
+  display: grid;
+  grid-template-columns: 1fr 5fr;
+  gap: 1rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(1.25rem, 2.6vw, 2.25rem);
+  letter-spacing: -0.03em;
+}
+.nacc-clues li span {
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  color: #8f8b7e;
+  padding-top: 0.6em;
+}
+.nacc-foot {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: end;
+  gap: 2rem;
+  margin-top: clamp(3rem, 7vw, 5rem);
+}
+.nacc-foot .link { margin-top: 0; }
+.nacc + .meta { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.nacc .link:hover { border-color: var(--bg); }
+
 @media (max-width: 640px) {
+  .nacc-clues li { grid-template-columns: 2.5rem 1fr; }
+  .nacc-foot { grid-template-columns: 1fr; gap: 1.25rem; }
+  .nacc-foot .link { justify-self: start; }
+
   .about { grid-template-columns: 1fr; }
   .label { margin: 0; }
   .meta { grid-template-columns: 1fr 1fr; }
