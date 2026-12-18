@@ -11,10 +11,10 @@ Preview locally by opening `index.html` in a browser.
 
 ## Hosting on GitHub Pages (free)
 
-1. Create a repository on GitHub, for example `hanexperience/whirlybirdstudios` (public, or private on a paid plan).
+1. Create a repository on GitHub, for example `beetshan/whirlybirdstudios` (public, or private on a paid plan).
 2. Push this folder:
    ```
-   git remote add origin https://github.com/hanexperience/whirlybirdstudios.git
+   git remote add origin https://github.com/beetshan/whirlybirdstudios.git
    git push -u origin main
    ```
 3. In the repository: Settings > Pages > Source: "Deploy from a branch", branch `main`, folder `/ (root)`.
@@ -36,7 +36,7 @@ Optional but recommended: verify the domain under your GitHub account (Settings 
 | AAAA  | @           | 2606:50c0:8001::153      |
 | AAAA  | @           | 2606:50c0:8002::153      |
 | AAAA  | @           | 2606:50c0:8003::153      |
-| CNAME | www         | hanexperience.github.io  |
+| CNAME | www         | beetshan.github.io  |
 
 Remove any other A, AAAA or ALIAS records on `@` and any other CNAME on `www` (for example a registrar "parked" page), or HTTPS will not be issued. DNS can take up to 24 hours to spread.
 
