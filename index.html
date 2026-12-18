@@ -9,54 +9,33 @@
   <meta property="og:description" content="A creators agency that specialises in creative campaigns.">
   <meta property="og:url" content="https://www.whirlybirdstudios.com/">
   <meta property="og:type" content="website">
+  <meta name="theme-color" content="#ece7dc">
   <link rel="canonical" href="https://www.whirlybirdstudios.com/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <canvas id="seeds" aria-hidden="true"></canvas>
+
   <header class="bar">
-    <a class="wordmark" href="/">Whirly Bird<span>&reg;</span></a>
+    <a class="wordmark" href="/">Whirly Bird Studios</a>
     <a class="pill" href="mailto:hello@whirlybirdstudios.com">Let&rsquo;s talk</a>
   </header>
 
   <main>
     <section class="hero">
-      <!-- GUESS: headline copy, replace if you have your own line. -->
-      <h1>Made to be<br>watched.</h1>
+      <!-- GUESS: headline copy. -->
+      <h1>Ideas that<br><em>travel.</em></h1>
       <a class="link" href="mailto:hello@whirlybirdstudios.com">Start a campaign <span aria-hidden="true">&rarr;</span></a>
     </section>
 
-    <figure class="visual" aria-hidden="true">
-      <svg viewBox="-200 -200 400 400" width="560" height="560">
-        <defs>
-          <linearGradient id="blade" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#121212"/>
-            <stop offset="0.75" stop-color="#1c1c1c"/>
-            <stop offset="1" stop-color="#2a2a2a"/>
-          </linearGradient>
-          <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#c2541b" stop-opacity="0"/>
-            <stop offset="0.85" stop-color="#e0732f" stop-opacity="0.9"/>
-            <stop offset="1" stop-color="#ffb070"/>
-          </linearGradient>
-        </defs>
-        <g class="rotor">
-          <g transform="rotate(8)"><path d="M16 -17 L186 -6 L194 2 L16 15 Z" fill="url(#blade)"/><path d="M70 12 L194 2" stroke="url(#edge)" stroke-width="1.2"/></g>
-          <g transform="rotate(128)"><path d="M16 -17 L186 -6 L194 2 L16 15 Z" fill="url(#blade)"/><path d="M70 12 L194 2" stroke="url(#edge)" stroke-width="1.2"/></g>
-          <g transform="rotate(248)"><path d="M16 -17 L186 -6 L194 2 L16 15 Z" fill="url(#blade)"/><path d="M70 12 L194 2" stroke="url(#edge)" stroke-width="1.2"/></g>
-          <circle r="24" fill="#161616" stroke="#2c2c2c"/>
-          <circle r="4" fill="#e0732f"/>
-        </g>
-      </svg>
-    </figure>
-
     <section class="about">
       <p class="label">About</p>
-      <!-- GUESS: second half of this statement is placeholder copy. -->
-      <p class="statement">Whirly Bird is a creators agency for creative campaigns. <span>We pair brands with the people their audiences already follow, and make work worth watching.</span></p>
+      <!-- GUESS: statement copy after the first sentence. -->
+      <p class="statement">Whirly Bird is a creators agency for creative campaigns. <span>Like the seed we&rsquo;re named after, good work spins, catches the wind and lands far from where it started.</span></p>
     </section>
 
     <section class="meta">
@@ -69,8 +48,10 @@
 
   <footer class="foot">
     <span>&copy; <span id="y">2026</span> Whirly Bird Studios</span>
-    <span>All rights reserved</span>
+    <span>Far &amp; wide</span>
   </footer>
+
+  <script src="seeds.js"></script>
   <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
 </body>
 </html>
